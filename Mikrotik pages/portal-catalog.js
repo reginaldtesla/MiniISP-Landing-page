@@ -52,6 +52,7 @@
     }
 
     var DURATION_TABS = [
+        { id: '1h', label: '1 hr' },
         { id: '24h', label: '24 hr' },
         { id: '3d', label: '3 days' },
         { id: '7d', label: '1 week' },
@@ -61,6 +62,9 @@
     function durationId(pkg) {
         var slug = String(pkg.slug || '').toLowerCase();
         var name = String(pkg.name || '').toLowerCase();
+        if (/-1h(?:-|$)/.test(slug) || /\b1\s*hours?\b/.test(name)) {
+            return '1h';
+        }
         if (/-24h(?:-|$)/.test(slug) || /\b24\s*hours?\b/.test(name)) {
             return '24h';
         }
@@ -82,7 +86,7 @@
     }
 
     function groupByDuration(packages) {
-        var groups = { '24h': [], '3d': [], '7d': [], '30d': [] };
+        var groups = { '1h': [], '24h': [], '3d': [], '7d': [], '30d': [] };
         packages.forEach(function (pkg) {
             var id = durationId(pkg);
             if (groups[id]) {
@@ -209,7 +213,7 @@
         var panel = document.getElementById('packagesPanel');
         var tabsWrap = document.querySelector('.pricing-tabs-wrap');
         var statusEl = document.getElementById('paymentStatus');
-        var durationGroups = { '24h': [], '3d': [], '7d': [], '30d': [] };
+        var durationGroups = { '1h': [], '24h': [], '3d': [], '7d': [], '30d': [] };
         var extraHtml = '';
         var activeDuration = '24h';
 

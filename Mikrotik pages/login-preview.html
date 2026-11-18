@@ -82,7 +82,8 @@
 
                         <div class="pricing-tabs-wrap pricing-tabs-wrap--compact" id="pricingTabsWrap">
                             <div class="pricing-tabs" role="tablist" aria-label="Package duration">
-                                <button type="button" class="pricing-tab is-active" role="tab" id="tab-24h" aria-selected="true" aria-controls="packagesPanel" data-pricing-tab="24h" onclick="return portalSelectDuration('24h')">24 hr</button>
+                                <button type="button" class="pricing-tab is-active" role="tab" id="tab-1h" aria-selected="true" aria-controls="packagesPanel" data-pricing-tab="1h" onclick="return portalSelectDuration('1h')">1 hr</button>
+                                <button type="button" class="pricing-tab" role="tab" id="tab-24h" aria-selected="false" aria-controls="packagesPanel" data-pricing-tab="24h" onclick="return portalSelectDuration('24h')">24 hr</button>
                                 <button type="button" class="pricing-tab" role="tab" id="tab-3d" aria-selected="false" aria-controls="packagesPanel" data-pricing-tab="3d" onclick="return portalSelectDuration('3d')">3 days</button>
                                 <button type="button" class="pricing-tab" role="tab" id="tab-7d" aria-selected="false" aria-controls="packagesPanel" data-pricing-tab="7d" onclick="return portalSelectDuration('7d')">1 week</button>
                                 <button type="button" class="pricing-tab" role="tab" id="tab-30d" aria-selected="false" aria-controls="packagesPanel" data-pricing-tab="30d" onclick="return portalSelectDuration('30d')">1 month</button>
@@ -134,13 +135,14 @@
         /* Must match the site slug selected in pay.tesnet.xyz/admin (Sites). */
         var SITE_SLUG = 'default';
         var PKG_SLUG = {};
-        var PORTAL_DURATION = '24h';
+        var PORTAL_DURATION = '1h';
 
         function portalRowDuration(row) {
             var tagged = row.getAttribute('data-duration');
             if (tagged) return tagged;
             var name = String(row.getAttribute('data-package') || '') + ' ' + String(row.textContent || '');
             name = name.toLowerCase();
+            if (name.indexOf('1 hour') !== -1 || name.indexOf('1h') !== -1) return '1h';
             if (name.indexOf('24 hour') !== -1 || name.indexOf('24h') !== -1) return '24h';
             if (name.indexOf('3 day') !== -1) return '3d';
             if (name.indexOf('7 day') !== -1 || name.indexOf('week') !== -1) return '7d';

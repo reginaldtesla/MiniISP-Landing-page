@@ -1,5 +1,5 @@
 (function () {
-    var DURATION_IDS = { '24h': true, '3d': true, '7d': true, '30d': true };
+    var DURATION_IDS = { '1h': true, '24h': true, '3d': true, '7d': true, '30d': true };
     var applying = false;
 
     function rowDuration(row) {
@@ -9,6 +9,9 @@
         }
         var name = String(row.getAttribute('data-package') || '') + ' ' + String(row.textContent || '');
         name = name.toLowerCase();
+        if (name.indexOf('1 hour') !== -1 || name.indexOf('1h') !== -1) {
+            return '1h';
+        }
         if (name.indexOf('24 hour') !== -1 || name.indexOf('24h') !== -1) {
             return '24h';
         }
