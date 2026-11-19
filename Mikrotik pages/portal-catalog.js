@@ -1,6 +1,16 @@
 (function () {
     'use strict';
 
+    // Add package slugs here to display "Popular" on them.
+    // Example: ['2mbps-1h', '10mbps-weekly', '15mbps-monthly']
+    var RECOMMENDED_SLUGS = [
+        '5mbps-1h',
+        '5mbps-24h',
+        '5mbps-3d',
+        '10mbps-weekly',
+        '10mbps-monthly'
+    ];
+
     function escapeHtml(value) {
         return String(value)
             .replace(/&/g, '&amp;')
@@ -85,6 +95,21 @@
         return speed ? (speed + ' Mbps') : (pkg.name || '');
     }
 
+    function packageDescription(pkg) {
+        var speed = packageSpeed(pkg);
+        var descriptions = {
+            2: 'Browsing & chat',
+            5: 'Streaming & social media',
+            10: 'HD video & fast downloads',
+            15: 'Gaming & multi-user',
+            25: 'Ultra 4K & workstation load',
+        };
+        if (descriptions[speed]) {
+            return descriptions[speed];
+        }
+        return pkg.data_label || pkg.name || '';
+    }
+
     function groupByDuration(packages) {
         var groups = { '1h': [], '24h': [], '3d': [], '7d': [], '30d': [] };
         packages.forEach(function (pkg) {
@@ -102,15 +127,26 @@
     }
 
     function renderPkgRow(pkg, title) {
-        var featured = pkg.featured ? ' pkg-row--featured' : '';
+        var isRecommended = RECOMMENDED_SLUGS.some(function (slug) {
+            return slug.split(',').some(function (part) {
+                return part.trim() === pkg.slug;
+            });
+        });
+        var featured = isRecommended ? ' pkg-row--featured' : '';
         var duration = durationId(pkg);
         return (
             '<button type="button" class="pkg-row' + featured + '" data-package="' + escapeHtml(pkg.name) + '" data-slug="' + escapeHtml(pkg.slug) + '" data-buy-url="' + escapeHtml(pkg.buy_url) + '" data-duration="' + escapeHtml(duration) + '" aria-pressed="false">' +
                 '<span class="pkg-row-info">' +
-                    '<span class="pkg-row-name">' + escapeHtml(title || speedLabel(pkg) || pkg.name) + '</span>' +
-                    '<span class="pkg-row-meta">' + escapeHtml(pkg.data_label) + '</span>' +
+                    '<span class="pkg-row-name-line">' +
+                        '<span class="pkg-row-name">' + escapeHtml(title || speedLabel(pkg) || pkg.name) + '</span>' +
+                        (isRecommended ? '<span class="pkg-row-tag">Popular</span>' : '') +
+                    '</span>' +
+                    '<span class="pkg-row-meta">' + escapeHtml(packageDescription(pkg)) + '</span>' +
                 '</span>' +
-                '<span class="pkg-row-price">' + escapeHtml(formatGhs(pkg.price_ghs)) + '</span>' +
+                '<span class="pkg-row-action">' +
+                    '<span class="pkg-row-price">' + escapeHtml(formatGhs(pkg.price_ghs)) + '</span>' +
+                    '<span class="pkg-row-radio" aria-hidden="true"></span>' +
+                '</span>' +
             '</button>'
         );
     }
@@ -177,7 +213,7 @@
         if (statusEl) {
             statusEl.hidden = false;
             statusEl.classList.add('visible');
-            statusEl.innerHTML = '<span class="spinner-inline"></span>Opening Paystack for <strong>' +
+            statusEl.innerHTML = '<span class="spinner-inline"></span>Opening kowri for <strong>' +
                 escapeHtml(name) + '</strong>… Please wait.';
         }
 
@@ -245,6 +281,11 @@
                 }
             }
             panel.innerHTML = renderDurationList(durationGroups[id] || []);
+            var featuredRow = panel.querySelector('.pkg-row--featured');
+            if (featuredRow) {
+                featuredRow.classList.add('selected');
+                featuredRow.setAttribute('aria-pressed', 'true');
+            }
         }
 
         panel.innerHTML = '<p class="login-hint buy-empty-msg">Loading packages\u2026</p>';

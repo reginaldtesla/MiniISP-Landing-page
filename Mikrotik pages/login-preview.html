@@ -46,6 +46,16 @@
                 </header>
 
                 <div class="login-card">
+                    <div class="portal-topbar">
+                        <a class="portal-topbar-back" href="login.html" aria-label="Back">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                        <div class="portal-topbar-title">
+                            <strong>Internet Plans</strong>
+                            <span>Campus Hotspot - 1 for 10¢</span>
+                        </div>
+                        <span class="portal-online">Online</span>
+                    </div>
                     <div class="view-tabs" role="tablist" aria-label="Portal mode">
                         <button type="button" class="view-tab is-active" role="tab" id="tab-login" data-portal-view="login" aria-selected="true" aria-controls="view-login">Login</button>
                         <button type="button" class="view-tab" role="tab" id="tab-buy" data-portal-view="buy" aria-selected="false" aria-controls="view-buy">Buy Internet</button>
@@ -76,8 +86,7 @@
 
                     <div class="view-panel" id="view-buy" role="tabpanel" aria-labelledby="tab-buy" hidden>
                         <div class="buy-section-head">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.3 7 12 12l8.7-5M12 22V12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-                            <span>Select Internet Package</span>
+                            <span>VALIDITY</span>
                         </div>
 
                         <div class="pricing-tabs-wrap pricing-tabs-wrap--compact" id="pricingTabsWrap">
@@ -88,6 +97,10 @@
                                 <button type="button" class="pricing-tab" role="tab" id="tab-7d" aria-selected="false" aria-controls="packagesPanel" data-pricing-tab="7d" onclick="return portalSelectDuration('7d')">1 week</button>
                                 <button type="button" class="pricing-tab" role="tab" id="tab-30d" aria-selected="false" aria-controls="packagesPanel" data-pricing-tab="30d" onclick="return portalSelectDuration('30d')">1 month</button>
                             </div>
+                        </div>
+
+                        <div class="buy-section-head">
+                            <span>SELECT SPEED</span>
                         </div>
 
                         <div class="packages buy-packages" id="packagesPanel">

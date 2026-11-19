@@ -942,6 +942,71 @@ html.dark .login-main::before {
     box-shadow: var(--shadow-lg);
 }
 
+.portal-topbar {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    margin: -0.25rem 0 1rem;
+    min-height: 2.25rem;
+}
+
+.portal-topbar-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.portal-topbar-back svg {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.portal-topbar-title {
+    min-width: 0;
+    text-align: center;
+}
+
+.portal-topbar-title strong {
+    display: block;
+    font-size: 0.95rem;
+    line-height: 1.2;
+}
+
+.portal-topbar-title span {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--text-muted);
+    font-size: 0.68rem;
+}
+
+.portal-online {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #21c990;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.portal-online::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 8px currentColor;
+}
+
+.portal-topbar .portal-offline { color: #94a3b8; }
+
 .view-tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1066,6 +1131,13 @@ html.dark .login-main::before {
     margin-bottom: 0.75rem;
 }
 
+.buy-section-head {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+}
+
 .buy-section-head svg {
     width: 1.15rem;
     height: 1.15rem;
@@ -1081,7 +1153,7 @@ html.dark .login-main::before {
 .pricing-tabs-wrap--compact .pricing-tabs {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     border-radius: 0.65rem;
     padding: 0.25rem;
 }
@@ -1179,6 +1251,18 @@ html.dark .login-main::before {
     transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
+.pkg-row-name {
+    font-size: 1.05rem;
+}
+
+.pkg-row-meta {
+    font-size: 0.78rem;
+}
+
+.pkg-row-price {
+    font-size: 1.15rem;
+}
+
 .pkg-row:hover {
     border-color: var(--primary-border);
     box-shadow: var(--shadow);
@@ -1199,6 +1283,13 @@ html.dark .login-main::before {
     min-width: 0;
 }
 
+.pkg-row-name-line {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+}
+
 .pkg-row-name {
     font-size: 0.875rem;
     font-weight: 700;
@@ -1206,12 +1297,55 @@ html.dark .login-main::before {
 }
 
 .pkg-row-tag {
-    font-size: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.35rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.12);
+    font-size: 0.62rem;
     font-weight: 700;
     font-style: normal;
     color: var(--primary);
     text-transform: uppercase;
     letter-spacing: 0.04em;
+}
+
+.pkg-row-action {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.pkg-row-radio {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 2px solid #536078;
+    border-radius: 50%;
+    color: #08221a;
+}
+
+.pkg-row-radio svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.pkg-row.selected .pkg-row-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+}
+
+.pkg-row.selected .pkg-row-radio::after {
+    content: '✓';
+    color: #08221a;
+    font-size: 0.82rem;
+    font-weight: 900;
+    line-height: 1;
 }
 
 .pkg-row-meta {
@@ -1352,5 +1486,128 @@ html.dark .login-main::before {
     .login-main-inner { max-width: 26rem; }
     .portal-shell .phone-ad-strip .login-ad img {
         max-height: min(36vh, 18rem);
+    }
+}
+
+@media (max-width: 899px) {
+    body.portal-page:not(.portal-page--login) {
+        background: #101827;
+    }
+
+    html.dark body.portal-page,
+    body.portal-page--login {
+        background: #101827;
+    }
+
+    .login-main {
+        padding: 0.75rem 0.75rem 1.5rem;
+        background: #101827;
+    }
+
+    .login-main::before {
+        display: none;
+    }
+
+    .login-header {
+        gap: 0.15rem;
+        margin: 0.35rem 0 0.85rem;
+    }
+
+    .login-logo {
+        display: none;
+    }
+
+    .login-header-text h1 {
+        font-size: 1.05rem;
+    }
+
+    .login-header-text p,
+    .login-support {
+        font-size: 0.68rem;
+    }
+
+    .login-card,
+    .portal-card {
+        background: #182237;
+        border-color: #26324a;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .view-tabs,
+    .pricing-tabs-wrap--compact .pricing-tabs {
+        background: #202c43;
+    }
+
+    .view-tab,
+    .pricing-tab {
+        color: #aeb9cd;
+    }
+
+    .view-tab.is-active,
+    .pricing-tab.is-active {
+        background: #263753;
+        color: #42b7ff;
+        box-shadow: none;
+    }
+
+    .pkg-row {
+        min-height: 4.75rem;
+        background: #202c43;
+        border-color: #26324a;
+    }
+
+    .pkg-row.selected,
+    .pkg-row--featured {
+        border-color: #24a8db;
+        background: #203147;
+        box-shadow: inset 0 0 0 1px rgba(36, 168, 219, 0.15);
+    }
+
+    .pkg-row-name,
+    .portal-topbar-title strong,
+    .portal-section-title,
+    .status-value {
+        color: #e8edf7;
+    }
+
+    .pkg-row-meta,
+    .login-hint,
+    .login-switch-label,
+    .login-support,
+    .portal-topbar-title span,
+    .status-label,
+    .portal-section-subtitle {
+        color: #91a0ba;
+    }
+
+    .pkg-row-price {
+        color: #eef3ff;
+    }
+
+    .portal-btn--primary {
+        background: #f4f6fa;
+        color: #111827;
+        box-shadow: none;
+    }
+
+    .pricing-tabs-wrap--compact .pricing-tab {
+        font-size: 0.64rem;
+        padding-inline: 0.15rem;
+    }
+
+    .portal-shell {
+        padding-top: 0.75rem;
+    }
+
+    .portal-card-body {
+        padding: 1.1rem;
+    }
+
+    .status-row {
+        border-bottom-color: #26324a;
+    }
+
+    .usage-bar-track {
+        background: #26324a;
     }
 }
