@@ -30,10 +30,22 @@
     <div class="login-layout">
         <aside class="login-brand">
             <div class="login-ad-stage js-ad-stage" id="loginAdStage" hidden></div>
+            <div class="login-ad-controls" data-ad-controls hidden>
+                <button type="button" class="login-ad-control" data-ad-previous aria-label="Previous ad" aria-controls="loginAdStage">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="login-ad-control" data-ad-toggle aria-label="Pause automatic ad rotation" aria-controls="loginAdStage">
+                    <svg data-ad-pause-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z" fill="currentColor"/></svg>
+                    <svg data-ad-play-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z" fill="currentColor"/></svg>
+                </button>
+                <button type="button" class="login-ad-control" data-ad-next aria-label="Next ad" aria-controls="loginAdStage">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
             <div class="login-brand-inner" id="loginAdFallback">
-                <p class="login-brand-label">STARLINK@053885022</p>
-                <h2 class="login-brand-title">Advertise here</h2>
-                <p class="login-brand-pitch">Put your poster on this screen. Ask the hotspot owner.</p>
+                <!-- <p class="login-brand-label">STARLINK@053885022</p> -->
+                <!-- <h2 class="login-brand-title">Advertise here</h2> -->
+                <!-- <p class="login-brand-pitch">Put your poster on this screen. Ask the hotspot owner.</p> -->
             </div>
         </aside>
 
@@ -126,6 +138,18 @@
 
                 <aside class="phone-ad-strip" id="phoneAdStrip" aria-label="Advertisement">
                     <div class="phone-ad-stage js-ad-stage" id="phoneAdStage"></div>
+                    <div class="login-ad-controls" data-ad-controls hidden>
+                        <button type="button" class="login-ad-control" data-ad-previous aria-label="Previous ad" aria-controls="phoneAdStage">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <button type="button" class="login-ad-control" data-ad-toggle aria-label="Pause automatic ad rotation" aria-controls="phoneAdStage">
+                            <svg data-ad-pause-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z" fill="currentColor"/></svg>
+                            <svg data-ad-play-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z" fill="currentColor"/></svg>
+                        </button>
+                        <button type="button" class="login-ad-control" data-ad-next aria-label="Next ad" aria-controls="phoneAdStage">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
                     <div class="phone-ad-fallback">
                         <span class="phone-ad-kicker">Ad</span>
                         <p class="phone-ad-copy">Advertise here</p>

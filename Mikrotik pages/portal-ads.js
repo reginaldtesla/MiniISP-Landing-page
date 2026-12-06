@@ -82,19 +82,74 @@
                 if (ads.length < 2) {
                     return;
                 }
-                setInterval(function () {
+
+                var activeIndex = 0;
+                var controls = document.querySelectorAll('[data-ad-controls]');
+                var previousButtons = document.querySelectorAll('[data-ad-previous]');
+                var nextButtons = document.querySelectorAll('[data-ad-next]');
+                var toggleButtons = document.querySelectorAll('[data-ad-toggle]');
+                var autoplayTimer = null;
+                var isPaused = false;
+
+                function showAd(index) {
+                    activeIndex = (index + ads.length) % ads.length;
                     stages.forEach(function (stage) {
                         var frames = stage.querySelectorAll('.login-ad');
-                        if (frames.length < 2) return;
-                        var current = 0;
                         var f;
                         for (f = 0; f < frames.length; f += 1) {
-                            if (frames[f].classList.contains('is-active')) current = f;
+                            if (f === activeIndex) {
+                                frames[f].classList.add('is-active');
+                            } else {
+                                frames[f].classList.remove('is-active');
+                            }
                         }
-                        frames[current].classList.remove('is-active');
-                        frames[(current + 1) % frames.length].classList.add('is-active');
                     });
-                }, 5000);
+                }
+
+                function scheduleAutoplay() {
+                    window.clearTimeout(autoplayTimer);
+                    autoplayTimer = null;
+                    if (isPaused) return;
+                    autoplayTimer = window.setTimeout(function () {
+                        showAd(activeIndex + 1);
+                        scheduleAutoplay();
+                    }, 5000);
+                }
+
+                function updateToggleButtons() {
+                    toggleButtons.forEach(function (button) {
+                        button.setAttribute('aria-label', isPaused ? 'Resume automatic ad rotation' : 'Pause automatic ad rotation');
+                        if (isPaused) {
+                            button.classList.add('is-paused');
+                        } else {
+                            button.classList.remove('is-paused');
+                        }
+                    });
+                }
+
+                controls.forEach(function (control) {
+                    control.hidden = false;
+                });
+                previousButtons.forEach(function (button) {
+                    button.addEventListener('click', function () {
+                        showAd(activeIndex - 1);
+                        scheduleAutoplay();
+                    });
+                });
+                nextButtons.forEach(function (button) {
+                    button.addEventListener('click', function () {
+                        showAd(activeIndex + 1);
+                        scheduleAutoplay();
+                    });
+                });
+                toggleButtons.forEach(function (button) {
+                    button.addEventListener('click', function () {
+                        isPaused = !isPaused;
+                        updateToggleButtons();
+                        scheduleAutoplay();
+                    });
+                });
+                scheduleAutoplay();
             })
             .catch(function () {
                 /* keep the placeholder */
