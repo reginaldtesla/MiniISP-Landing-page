@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="TesNet plans and installs Wi‑Fi for homes, hostels, and shops around Ayeduase and KNUST, with optional Hotspot Pay voucher sales." />
-  <title>TesNet — Wi‑Fi that covers the building</title>
+  <title>TesNet — Wi‑Fi setup and Hotspot Pay in Ayeduase</title>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
@@ -22,8 +22,8 @@
   <link rel="stylesheet" href="assets/privacy.css">
 </head>
 
-<body>
-  <!-- <a class="skip-link" href="#mainContent">Skip to content</a> -->
+<body class="landing-page">
+  <a class="skip-link" href="#mainContent">Skip to content</a>
   <div class="nav-overlay" id="navOverlay"></div>
 
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true" inert>
@@ -59,11 +59,11 @@
   </header>
 
   <main id="mainContent" tabindex="-1">
-    <section class="hero" data-external-background="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=2000&amp;q=80">
+    <section class="hero">
       <div class="wrap">
         <p class="eyebrow">Ayeduase · KNUST area</p>
-        <h1>TesNet</h1>
-        <p class="hero-tagline">Wi‑Fi planned around your building. Billing when you want to sell access.</p>
+        <h1>Wi‑Fi, made to fit your space.</h1>
+        <p class="hero-tagline">Local installation. Optional Hotspot Pay.</p>
         <p>
           We help plan and install fibre or Starlink connections, set up Wi‑Fi, and offer Hotspot Pay for voucher sales after payment confirmation and stock checks.
         </p>
@@ -126,10 +126,12 @@
             </div>
           </article>
           <article class="card">
+            <img class="service-art" src="assets/wifi-install.svg" alt="" width="960" height="560" loading="lazy">
             <strong>Coverage install</strong>
             <p>Site check, MikroTik / APs, cabling, and Wi‑Fi that reaches the rooms — open/shared or paid hotspot.</p>
           </article>
           <article class="card">
+            <img class="service-art" src="assets/multi-site-network.svg" alt="" width="960" height="560" loading="lazy">
             <strong>Operator onboarding</strong>
             <p>Already have a router or several hostels? We put your site on the platform and sell from your pool.</p>
           </article>
@@ -147,19 +149,26 @@
 
     <section class="block alt" id="hotspot-pay">
       <div class="wrap">
-        <p class="section-kicker">Hotspot Pay</p>
-        <h2>Sell Wi‑Fi with MoMo</h2>
-        <p class="lead">
-          Hotspot Pay supports multiple locations on one platform, with separate stock and sales for each site.
-        </p>
-        <ul class="plain-list">
-          <li>Paystack or Kowri for charges; shelf price stays yours</li>
-          <li>Hostel desk: one URL, unique password — staff only see their location</li>
-          <li>Admin for you: import codes, settlements, put a shop on hold</li>
-        </ul>
-        <div class="hero-actions" style="margin-top:0">
-          <a class="btn" href="buy.html">Buy a code now</a>
-          <a class="btn-ghost" href="#partners" style="border-color:var(--line);color:var(--ink)!important">Run this on my site</a>
+        <div class="hotspot-story">
+          <div class="hotspot-copy">
+            <p class="section-kicker">Hotspot Pay</p>
+            <h2>Sell Wi‑Fi with MoMo</h2>
+            <p class="lead">
+              Hotspot Pay supports multiple locations on one platform, with separate stock and sales for each site.
+            </p>
+            <ul class="plain-list">
+              <li>Paystack or Kowri for charges; shelf price stays yours</li>
+              <li>Hostel desk: one URL, unique password — staff only see their location</li>
+              <li>Admin for you: import codes, settlements, put a shop on hold</li>
+            </ul>
+            <div class="hero-actions" style="margin-top:0">
+              <a class="btn" href="buy.html">Buy a code now</a>
+              <a class="btn-ghost" href="#partners" style="border-color:var(--line);color:var(--ink)!important">Run this on my site</a>
+            </div>
+          </div>
+          <figure class="hotspot-visual">
+            <img src="assets/mobile-money.svg" alt="Illustration of a mobile payment confirmed on a phone" width="960" height="640" loading="lazy">
+          </figure>
         </div>
       </div>
     </section>
@@ -293,10 +302,8 @@
               <a class="btn-ghost" href="tel:+233247295735">Call now</a>
             </div>
           </div>
-          <figure class="contact-visual" aria-label="TesNet service area">
-            <img data-external-src="https://images.unsplash.com/photo-1534536281715-e28d76689b4d?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1470&amp;q=80" alt="Customer support on the phone" width="1470" height="980" loading="lazy">
-            <strong>TesNet</strong>
-            <span>Connectivity setup and hotspot billing around Ayeduase, Kumasi.</span>
+          <figure class="contact-visual has-image">
+            <img src="assets/wifi-home.svg" alt="Illustration of Wi-Fi coverage across a home" width="1100" height="820" loading="lazy">
           </figure>
         </div>
       </div>
@@ -410,6 +417,7 @@
       });
     })();
   </script>
+  <script src="Mikrotik%20pages/portal-theme.js"></script>
   <script src="assets/site-privacy.js"></script>
 </body>
 

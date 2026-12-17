@@ -16,7 +16,7 @@
       image.src = image.getAttribute('data-external-src');
       image.removeAttribute('data-external-src');
       var visual = image.closest('.contact-visual');
-      if (visual) visual.classList.add('has-external-image');
+      if (visual) visual.classList.add('has-image');
     });
     document.querySelectorAll('[data-external-background]').forEach(function (element) {
       var imageUrl = element.getAttribute('data-external-background');
@@ -53,7 +53,7 @@
     banner = document.createElement('aside');
     banner.className = 'privacy-banner';
     banner.setAttribute('aria-labelledby', 'privacyBannerTitle');
-    banner.innerHTML = '<div class="privacy-banner-copy"><strong id="privacyBannerTitle">External content</strong><p>Unsplash images and the embedded hotspot preview can contact external services. They stay off until you allow them. Your choice is saved in this browser.</p><a href="cookies.html">Privacy and cookie details</a></div><div class="privacy-banner-actions"><button type="button" data-choice="allow">Allow external content</button><button type="button" data-choice="essential">Essential only</button></div>';
+    banner.innerHTML = '<div class="privacy-banner-copy"><strong id="privacyBannerTitle">External content</strong><p>The embedded hotspot preview can contact external services. It stays off until you allow it. Your choice is saved in this browser.</p><a href="cookies.html">Privacy and cookie details</a></div><div class="privacy-banner-actions"><button type="button" data-choice="allow">Allow external content</button><button type="button" data-choice="essential">Essential only</button></div>';
     document.body.appendChild(banner);
 
     banner.addEventListener('click', function (event) {

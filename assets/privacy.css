@@ -1,3 +1,13 @@
+.site-particles {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.58;
+}
+
 .privacy-banner {
   position: fixed;
   z-index: 100;
@@ -109,4 +119,5 @@ iframe[data-external-src] { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .site-particles { display: none; }
 }

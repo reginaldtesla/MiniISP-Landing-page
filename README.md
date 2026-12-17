@@ -71,7 +71,7 @@ These files use [MikroTik hotspot variables](https://wiki.mikrotik.com/wiki/Manu
 | `status.html` | Yes | Session info, data usage |
 | `logout.html` | Yes | Logged-out confirmation |
 | `portal.css` | Yes | Shared portal styles |
-| `portal-theme.js` | Yes | Dark/light theme toggle |
+| `portal-theme.js` | Yes | Theme toggle and falling particles across site pages |
 | `portal-login.js` | Yes | Login / Buy view switcher |
 | `portal-packages.js` | Yes | Data / time pricing tabs |
 | `api.json` | Yes | Captive portal discovery metadata |

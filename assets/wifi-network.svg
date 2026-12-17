@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="background" x1="370" y1="80" x2="1500" y2="880" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#153b4c"/>
+      <stop offset="1" stop-color="#07151e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 410 -510 0 1110 420)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38c9bc" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#38c9bc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="device" x1="1000" y1="555" x2="1390" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4fbff"/>
+      <stop offset="1" stop-color="#a8c3d1"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="743" y1="420" x2="858" y2="586" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#243f52"/>
+      <stop offset="1" stop-color="#122532"/>
+    </linearGradient>
+    <filter id="shadow" x="901" y="520" width="540" height="290" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" stroke="#bce9ed" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+  <path fill="url(#background)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#glow)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
+  <path d="M650 748h950M815 804h785M952 858h648" stroke="#a7d8df" stroke-opacity=".11" stroke-width="2"/>
+  <path d="M1100 0v352m0 0h500M1100 352H740m360 0v184" stroke="#b9e8e8" stroke-opacity=".13" stroke-width="2"/>
+  <path d="M1100 352 1390 195h210M1100 352l-258 145H650" stroke="#8bd3d1" stroke-opacity=".12" stroke-width="2"/>
+  <path d="M970 462c65-65 170-65 235 0M932 425c86-87 225-87 311 0M895 387c107-108 282-108 389 0" stroke="#69e1d3" stroke-opacity=".66" stroke-linecap="round" stroke-width="8"/>
+  <path d="M1072 503c20-20 52-20 72 0" stroke="#b4fff3" stroke-linecap="round" stroke-width="9"/>
+  <circle cx="1108" cy="524" r="9" fill="#c6fff7"/>
+  <ellipse cx="1171" cy="750" fill="#050e14" fill-opacity=".72" rx="222" ry="34" filter="url(#shadow)"/>
+  <path d="M965 582c0-15 12-27 27-27h328c15 0 27 12 27 27v112c0 14-10 26-24 28l-164 23c-3 1-7 1-10 0l-160-23c-14-2-24-14-24-28V582Z" fill="url(#device)"/>
+  <path d="M965 588h382v80c0 14-10 26-24 28l-164 23c-3 1-7 1-10 0l-160-23c-14-2-24-14-24-28v-80Z" fill="#dbeaf0"/>
+  <path d="M1008 623h150m-139 23h133m-119 23h104" stroke="#8ea9b5" stroke-linecap="round" stroke-opacity=".6" stroke-width="5"/>
+  <circle cx="1295" cy="614" r="7" fill="#0caa9c"/>
+  <circle cx="1270" cy="614" r="5" fill="#92d7ca"/>
+  <rect x="1195" y="170" width="128" height="226" rx="23" fill="#e2eff5" fill-opacity=".12" stroke="#d3f0f3" stroke-opacity=".58" stroke-width="3"/>
+  <rect x="1208" y="190" width="102" height="184" rx="13" fill="url(#screen)"/>
+  <path d="M1230 278c17-17 44-17 61 0m-75-14c25-25 64-25 89 0m-44 64v-28" stroke="#65dacc" stroke-linecap="round" stroke-width="6"/>
+  <circle cx="1261" cy="332" r="5" fill="#aaf5ea"/>
+  <rect x="685" y="486" width="209" height="136" rx="15" fill="#d9e9ee" fill-opacity=".12" stroke="#c7e9ed" stroke-opacity=".42" stroke-width="3"/>
+  <rect x="700" y="501" width="179" height="105" rx="8" fill="url(#screen)"/>
+  <path d="M670 630h238l-23 16H695l-25-16Z" fill="#dcecf0" fill-opacity=".7"/>
+  <path d="M800 542h-35m35 18h-50m50 18h-26" stroke="#6bd8cc" stroke-linecap="round" stroke-width="5"/>
+  <circle cx="1356" cy="461" r="18" fill="#9cf1df" fill-opacity=".18"/>
+  <circle cx="1356" cy="461" r="7" fill="#a8fff0"/>
+  <circle cx="741" cy="358" r="18" fill="#9cf1df" fill-opacity=".18"/>
+  <circle cx="741" cy="358" r="7" fill="#a8fff0"/>
+  <circle cx="1437" cy="612" r="18" fill="#9cf1df" fill-opacity=".18"/>
+  <circle cx="1437" cy="612" r="7" fill="#a8fff0"/>
+  <path d="m741 358 187-48m428 151 43 0m-43 151 63 0" stroke="#69e1d3" stroke-dasharray="7 12" stroke-linecap="round" stroke-opacity=".48" stroke-width="3"/>
+</svg>
